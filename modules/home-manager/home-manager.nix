@@ -15,6 +15,9 @@ in
     pkgs.go
     pkgs.inetutils
     pkgs.fastfetch
+    pkgs.k9s
+    pkgs.kubectl
+    pkgs.kubernetes-helm
     pkgs.ripgrep
     pkgs.tmux
     pkgs.xq

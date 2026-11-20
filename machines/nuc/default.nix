@@ -33,6 +33,23 @@ inputs.nixpkgs-unstable.lib.nixosSystem {
         openFirewall = true;
       };
 
+      # Single node k3s cluster. Ingress and load balancing are handled by the
+      # Tailscale operator, so the bundled traefik and servicelb are disabled.
+      services.k3s = {
+        enable = true;
+        role = "server";
+        disable = [ "traefik" "servicelb" ];
+        extraFlags = [
+          "--write-kubeconfig-mode=0640"
+          "--write-kubeconfig-group=wheel"
+        ];
+      };
+
+      # Allow pods to reach host services such as the API server and kubelet.
+      networking.firewall.trustedInterfaces = [ "cni0" ];
+
+      environment.variables.KUBECONFIG = "/etc/rancher/k3s/k3s.yaml";
+
       users.users.${user}.openssh.authorizedKeys.keys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFYL0uzsYj0LjiY1XcMgXPMTHmSfw15jG4PdjBw+VJq7"
       ];
