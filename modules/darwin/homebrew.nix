@@ -33,6 +33,7 @@
       "multipass"
       "raycast"
       "rectangle"
+      "rex-app"
       "signal"
       "slack"
       "steam"
