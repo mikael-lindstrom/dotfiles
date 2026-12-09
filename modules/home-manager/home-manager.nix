@@ -69,6 +69,13 @@ in
     };
   };
 
+  programs.git = {
+    enable = true;
+    settings = {
+      safe.bareRepository = "explicit";
+    };
+  };
+
   programs.gh = {
     enable = true;
     gitCredentialHelper.enable = false;
