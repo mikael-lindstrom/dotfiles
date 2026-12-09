@@ -29,7 +29,7 @@
       "elgato-control-center"
       "elgato-wave-link"
       "ghostty"
-      "kitlangton-hex"
+      "anomaly-hex"
       "multipass"
       "raycast"
       "rectangle"
