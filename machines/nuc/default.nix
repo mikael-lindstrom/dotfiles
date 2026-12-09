@@ -50,9 +50,26 @@ inputs.nixpkgs-unstable.lib.nixosSystem {
 
       environment.variables.KUBECONFIG = "/etc/rancher/k3s/k3s.yaml";
 
-      users.users.${user}.openssh.authorizedKeys.keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFYL0uzsYj0LjiY1XcMgXPMTHmSfw15jG4PdjBw+VJq7"
-      ];
+      # Personal Rex server as a systemd user service. Lingering (set on the
+      # user below) keeps it running while logged out.
+      home-manager.users.${user} = {
+        imports = [ inputs.rex.homeManagerModules.default ];
+        services.rex = {
+          enable = true;
+          tailscale.enable = true;
+        };
+        programs.ssh = {
+          enable = true;
+          enableDefaultConfig = false;
+        };
+      };
+
+      users.users.${user} = {
+        linger = true;
+        openssh.authorizedKeys.keys = [
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFYL0uzsYj0LjiY1XcMgXPMTHmSfw15jG4PdjBw+VJq7"
+        ];
+      };
 
       # Preserve the version used for the initial installation.
       system.stateVersion = "26.11";

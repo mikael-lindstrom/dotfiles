@@ -38,6 +38,8 @@
     };
 
     neovim-flake.url = "github:mikael-lindstrom/neovim-flake";
+
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
   };
 
   outputs = inputs@{ self, ... }:
