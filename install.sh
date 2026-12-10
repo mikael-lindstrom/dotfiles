@@ -28,7 +28,9 @@ clone_dotfiles() {
 install_nix() {
   if ! command -v "nix" > /dev/null; then
     echo "--- Installing nix ---"
-    curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
+    # Use a case-sensitive store without Nix's case-insensitive filesystem workaround.
+    curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix |
+      sh -s -- install macos --case-sensitive --extra-conf 'use-case-hack = false'
     set +u
     source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
     set -u
